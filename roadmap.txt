@@ -1,0 +1,107 @@
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/roadmap.txt)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/server.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/package.json)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/controllers/authController.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/controllers/eventController.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/controllers/registrationController.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/middleware/authMiddleware.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/models/User.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/models/event.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/models/registration.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/routes/authRoutes.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/routes/eventRoutes.js)
+
+Read [](file:///Users/ronith/Documents/IIIT/4th%20Semester/DASS/A1/backend/routes/registrationRoutes.js)
+
+I can’t access the PDF file contents directly (no readable text was provided), so this is based on the requirements you pasted and the files in your workspace.
+
+**What you have completed so far (backend only)**  
+- **Backend foundation**: Express server, MongoDB connection, health route in server.js.  
+- **Auth basics**: Register/login, bcrypt hashing, JWT issuance in authController.js and middleware in authMiddleware.js.  
+- **Role enforcement**: `protect` + `authorize` in authMiddleware.js.  
+- **User schema (partial)**: participant fields + organizer fields + preferences added in User.js.  
+- **Event schema (partial)**: required fields, eligibility, deadline, fee, tags, status in event.js.  
+- **Event APIs (partial)**: create, publish, list, details in eventController.js and eventRoutes.js.  
+- **Registration API (partial)**: eligibility, deadline, capacity checks, ticketId creation in registrationController.js and schema in registration.js.
+
+**What is still missing vs assignment (major items)**  
+- **Frontend**: Entire `frontend/` is missing. All UI requirements (navbars, dashboards, browse, details, forms, profile, organizer/admin views) are not implemented.  
+- **Admin provisioning + organizer onboarding**: No admin-only flow to create/remove organizers, no system bootstrapped admin account.  
+- **Role-specific constraints**:  
+  - IIIT email enforced only when `participantType` is `IIIT`, but `participantType` validation is not enforced in register.  
+  - Organizer accounts are still allowed to register via `/auth/register` (should be admin-provisioned only).  
+- **Required participant/organizer fields**: Schema exists but registration doesn’t validate all required participant fields (first/last name, contact, college/org name, participant type).  
+- **Event type specifics**: No merchandise item variants/stock/purchase limit, no dynamic form builder for normal events.  
+- **Ticketing/QR/email**: Ticket ID exists, but no QR generation or email sending.  
+- **Participant features**: no event search/fuzzy, trending, filters, follow/unfollow clubs, recommendations, participation history tabs, profile editing.  
+- **Organizer features**: no organizer dashboard, analytics, participants list, CSV export, edit rules, discord webhook.  
+- **Admin features**: no manage organizers UI, no password reset requests workflow.  
+- **Advanced features (Tier A/B/C)**: none implemented.  
+- **Deployment & deliverables**: no `README.md`, no `deployment.txt`, no frontend deploy.
+
+---
+
+**Step‑by‑step plan to finish (aligned to assignment)**
+
+1) **Tighten backend auth rules**
+- Block organizer self‑registration; only allow participants via `/auth/register`.  
+- Enforce `participantType` (`IIIT` or `NON-IIIT`) and required participant fields during registration.  
+- Create a backend‑only admin bootstrap flow (env or seed) so Admin is “first user”.
+
+2) **Complete user models & validation**
+- Ensure participant fields are required on participant creation; organizer fields required on organizer creation.  
+- Add any missing fields needed for the UI (e.g., organizer phone, profile image if you plan to show it).
+
+3) **Complete event schema & workflows**
+- Add merchandise fields: variants (size/color), stock quantity, per‑participant purchase limit.  
+- Add normal event custom form schema for dynamic form builder.  
+- Add event status transitions and edit‑rules endpoints (draft/published/ongoing/completed/closed).
+
+4) **Registration workflows**
+- Normal: store registration form data; generate ticket QR; send email.  
+- Merchandise: purchase flow, stock decrement, ticket + QR; block out‑of‑stock.
+
+5) **Organizer endpoints**
+- Organizer dashboard data (event list + analytics).  
+- Event detail analytics + participant list, search/filter, CSV export.  
+- Event edit rules endpoints; lock form after first registration.  
+- Discord webhook on publish.
+
+6) **Admin endpoints**
+- Create/remove/disable organizer accounts; auto‑generate credentials.  
+- Organizer password reset request/approval workflow (if you choose Tier B #2).
+
+7) **Frontend (React)**
+- Build required navbars and pages for participant/organizer/admin.  
+- Implement route protection and session persistence.  
+- Add search/fuzzy + filters + trending list.
+
+8) **Preferences & recommendations**
+- Onboarding + profile edit for interests and followed organizers.  
+- Use preferences to order event lists (at least simple scoring).
+
+9) **Advanced features (choose Tier A/B/C)**
+- Pick features and implement the full flow + UI.  
+- Document choices and justification in README.
+
+10) **Deployment & deliverables**
+- Add `frontend/`, `README.md`, `deployment.txt`.  
+- Deploy backend + frontend; use Atlas with env var.  
+- Include live URLs in `deployment.txt`.
+
+If you want, tell me which Tier A/B/C features you’ve chosen and I can map a detailed implementation checklist (APIs, models, UI screens) for each.

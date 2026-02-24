@@ -1,0 +1,2 @@
+Frontend URL: <ADD_FRONTEND_URL>
+Backend URL: <ADD_BACKEND_URL>
