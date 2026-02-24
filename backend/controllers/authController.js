@@ -27,6 +27,7 @@ const sendResetEmail = async ({ to, resetLink }) => {
     port: Number(port),
     secure: Number(port) === 465,
     auth: { user, pass },
+    family: 4,
   });
 
   await transporter.sendMail({

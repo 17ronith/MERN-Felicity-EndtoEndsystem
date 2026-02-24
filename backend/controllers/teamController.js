@@ -64,6 +64,7 @@ const sendTicketEmail = async ({ to, eventTitle, ticketId, ticketFilePath }) => 
     port: Number(port),
     secure: Number(port) === 465,
     auth: { user, pass },
+    family: 4,
   });
 
   await transporter.sendMail({
@@ -101,6 +102,7 @@ const sendInviteEmail = async ({ to, eventTitle, teamName, inviteCode, inviteLin
     port: Number(port),
     secure: Number(port) === 465,
     auth: { user, pass },
+    family: 4,
   });
 
   const linkLine = inviteLink ? `Invite link: ${inviteLink}` : "";
